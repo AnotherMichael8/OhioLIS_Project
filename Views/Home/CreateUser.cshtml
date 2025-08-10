@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Enter User Data";
+}
+
+@model UserDataViewModel
+
+<div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+    <a class="btn btn-secondary text-start" asp-controller="Home" asp-action="Index">Back</a>
+    <h1 class="display-2 fw-bold">- Enter User Data -</h1>
+    <a class="btn btn-secondary invisible">Back</a>
+</div>
+<form asp-action="UserDataSubmitted" asp-controller="Home">
+    <div class="form-group">
+        <label class="fw-bold mt-2">Name</label>
+        <input class="form-control" type="text" placeholder="Enter NameHere" asp-for="Name" />
+        <span class="text-danger" asp-validation-for="Name"></span>
+    </div>
+    <div class="form-group">
+        <label class="fw-bold mt-2">Title</label>
+        <input class="form-control" type="text" placeholder="Enter Title Here" asp-for="Title" />
+        <span class="text-danger" asp-validation-for="Title"></span>
+    </div>
+    <div class="form-group">
+        <label class="fw-bold mt-2">Age</label>
+        <input class="form-control" type="text" placeholder="Enter Age Here" asp-for="Age" />
+        <span class="text-danger" asp-validation-for="Age"></span>
+    </div>
+    <div class="form-group">
+        <label class="fw-bold mt-2">Hometown</label>
+        <input class="form-control" type="text" placeholder="Enter Hometown Here" asp-for="Hometown" />
+        <span class="text-danger" asp-validation-for="Hometown"></span>
+    </div>
+
+    <button class="btn btn-primary mt-4" type="submit">Submit</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

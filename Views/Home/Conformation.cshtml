@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Conformation";
+}
+
+@model UserDataViewModel
+
+@* <div>@Model.Name</div>
+<div>@Model.Age</div>
+<div>@Model.Title</div>
+<div>@Model.Hometown</div> *@
+
+<div class="confirmation-container">
+    <h2>- Confirm Your Information -</h2>
+    <div class="confirmation-card">
+        <p><strong>Name:</strong>@Model.Name</p>
+        <p><strong>Title:</strong>@Model.Title</p>
+        <p><strong>Age:</strong>@Model.Age</p>
+        <p><strong>Hometown:</strong>@Model.Hometown</p>
+    </div>
+    <div class="buttons">
+        <button class="btn-back">Back</button>
+    </div>
+</div>
+
+<form asp-action="UserDataConfirmed" asp-controller="Home">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Name" />
+    <input type="hidden" asp-for="Title" />
+    <input type="hidden" asp-for="Age" />
+    <input type="hidden" asp-for="Hometown" />
+
+    <button class="btn btn-primary mt-4" type="submit">Submit</button>
+</form>
