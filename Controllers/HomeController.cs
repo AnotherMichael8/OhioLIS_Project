@@ -22,9 +22,16 @@ namespace OhioLIS_Project.Controllers
             return View(_context.Users.ToList());
         }
 
+        [HttpGet]
         public IActionResult CreateUser()
         {
             return View();
+        }
+
+        [HttpPost]
+        public IActionResult CreateUser(UserDataViewModel userData)
+        {
+            return View(userData);
         }
         public IActionResult Conformation(UserDataViewModel userData)
         {

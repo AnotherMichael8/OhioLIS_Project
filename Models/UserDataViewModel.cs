@@ -10,7 +10,7 @@ namespace OhioLIS_Project.Models
         public string Name { get; set; }
         [Required]
         public string Title { get; set; }
-        public int Age { get; set; }
-        public string Hometown { get; set; }
+        public int? Age { get; set; }
+        public string? Hometown { get; set; }
     }
 }
