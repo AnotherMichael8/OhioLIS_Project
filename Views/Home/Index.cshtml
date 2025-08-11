@@ -23,20 +23,29 @@
             for (int i = Model.Count - 1; i >= 0; i--)
             {
                 UserDataViewModel userData = Model[i];
-                <div class="col-md-6 mb-3">
+                <div class="col-sm-12 col-lg-6 col-xxl-4 mb-3">
                     <div class="card h-100 w-100 p-3 d-flex flex-row align-items-center cardBodyColor">
                         <div class="me-3">
                             <i class="fa-solid fa-user fa-3x text-secondary"></i>
                         </div>
                         <div>
                             <div class="d-flex flex-row align-items-center">
-                                <div class="fw-bold">@userData.Name</div>                         
+                                <div class="fw-bold">@userData.Name.Trim()</div>                         
                                  @if(userData.Age != null) {<div class="text-black">, @userData.Age</div>}
-                                @if (userData.Hometown != null){<div class="text-black ms-auto">, @userData.Hometown</div>}
                             </div>
-                            <div class="text-black">@userData.Title</div>
+                            <div class="d-flex flex-row align-items-center">
+                                <i class="fa-solid fa-suitcase"></i>
+                                <div class="text-black ms-1">@userData.Title.Trim()</div>
+                            </div>
+                            <div class="d-flex flex-row align-items-center">
+                                @if (userData.Hometown != null)
+                                {
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div class="text-black ms-1">@userData.Hometown.Trim()</div>
+                                }
+                            </div>
                         </div>
-                    </div>
+                     </div>
                 </div>
             }
 		}
