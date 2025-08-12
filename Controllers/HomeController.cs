@@ -8,12 +8,10 @@ namespace OhioLIS_Project.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
         private readonly ApplicationDbContext _context;
 
-        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
+        public HomeController(ApplicationDbContext context)
         {
-            _logger = logger;
             _context = context;
         }
 
@@ -33,13 +31,20 @@ namespace OhioLIS_Project.Controllers
         {
             return View(userData);
         }
+
         public IActionResult Conformation(UserDataViewModel userData)
         {
+            //Checks to see if a user tried to reach the conformation page without imputing any required information. This can be done by the URL
+            if (string.IsNullOrWhiteSpace(userData.FirstName) || string.IsNullOrWhiteSpace(userData.LastName) || string.IsNullOrWhiteSpace(userData.Title))
+            {
+                return RedirectToAction("CreateUser");
+            }
             return View(userData);
         }
 
         public IActionResult UserDataSubmitted(UserDataViewModel userData)
         {
+            //Creates completely random ID
             userData.Id = Guid.NewGuid().ToString();
             userData.Title = userData.Title.Trim();
             userData.FirstName = userData.FirstName.Trim();
@@ -52,12 +57,14 @@ namespace OhioLIS_Project.Controllers
         }
         public IActionResult UserDataConfirmed(UserDataViewModel userData)
         {
+            //Add the information to the database when users clicks submit on confirm screen
             _context.Users.Add(userData);
             _context.SaveChanges();
 
             return RedirectToAction("Index");
         }
 
+        //Program provided with .NET
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

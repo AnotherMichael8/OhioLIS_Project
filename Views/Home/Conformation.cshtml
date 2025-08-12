@@ -4,7 +4,7 @@
 
 @model UserDataViewModel
 
-
+<!-- Back button to Create User screen, but keeps all information user wrote before -->
 <form asp-controller="Home" asp-action="CreateUser" method="post">
     <input type="hidden" asp-for="Id" />
     <input type="hidden" asp-for="FirstName" />
