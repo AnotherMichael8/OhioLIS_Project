@@ -7,7 +7,8 @@
 
 <form asp-controller="Home" asp-action="CreateUser" method="post">
     <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="Name" />
+    <input type="hidden" asp-for="FirstName" />
+    <input type="hidden" asp-for="LastName" />
     <input type="hidden" asp-for="Title" />
     <input type="hidden" asp-for="Age" />
     <input type="hidden" asp-for="Hometown" />
@@ -17,7 +18,7 @@
 <div class="confirmation-container">
     <h2 class="display-4 fw-bold">- Confirmation - </h2>
     <div class="confirmation-card">
-        <p><strong>Name: </strong>@Model.Name</p>
+        <p><strong>Name: </strong>@Model.FirstName @Model.LastName</p>
         <p><strong>Title: </strong>@Model.Title</p>
         <p><strong>Age: </strong>@Model.Age</p>
         <p><strong>Hometown: </strong>@Model.Hometown</p>
@@ -26,7 +27,8 @@
 
 <form asp-action="UserDataConfirmed" asp-controller="Home">
     <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="Name" />
+    <input type="hidden" asp-for="FirstName" />
+    <input type="hidden" asp-for="LastName" />
     <input type="hidden" asp-for="Title" />
     <input type="hidden" asp-for="Age" />
     <input type="hidden" asp-for="Hometown" />

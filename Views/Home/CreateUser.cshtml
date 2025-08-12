@@ -11,9 +11,14 @@
 </div>
 <form asp-action="UserDataSubmitted" asp-controller="Home">
     <div class="form-group">
-        <label class="fw-bold mt-2">Name</label>
-        <input class="form-control" type="text" placeholder="Enter Name Here" asp-for="Name" />
-        <span class="text-danger" asp-validation-for="Name"></span>
+        <label class="fw-bold mt-2">First Name</label>
+        <input class="form-control" type="text" placeholder="Enter First Name Here" asp-for="FirstName" />
+        <span class="text-danger" asp-validation-for="FirstName"></span>
+    </div>
+    <div class="form-group">
+        <label class="fw-bold mt-2">Last Name</label>
+        <input class="form-control" type="text" placeholder="Enter Last Name Here" asp-for="LastName" />
+        <span class="text-danger" asp-validation-for="LastName"></span>
     </div>
     <div class="form-group">
         <label class="fw-bold mt-2">Title</label>

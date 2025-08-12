@@ -41,6 +41,13 @@ namespace OhioLIS_Project.Controllers
         public IActionResult UserDataSubmitted(UserDataViewModel userData)
         {
             userData.Id = Guid.NewGuid().ToString();
+            userData.Title = userData.Title.Trim();
+            userData.FirstName = userData.FirstName.Trim();
+            userData.LastName = userData.LastName.Trim();
+            if (userData.Hometown != null)
+            {
+                userData.Hometown = userData.Hometown.Trim();
+            }
             return RedirectToAction("Conformation", userData);
         }
         public IActionResult UserDataConfirmed(UserDataViewModel userData)
